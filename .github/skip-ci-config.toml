@@ -58,6 +58,8 @@ common = [
     "projects/composablekernel/python/*",
     # hipBLASLt's Python bindings: opt-in, tested by Component CI, never built by TheRock.
     "projects/hipblaslt/python/*",
+    # Python bindings exported from HIP Python; TheRock does not build them yet.
+    "bindings/python/rocm-bindings-libraries/*",
     "projects/composablekernel/rocm_ck/*",
     "projects/composablekernel/script/*",
     "projects/composablekernel/test/*",
