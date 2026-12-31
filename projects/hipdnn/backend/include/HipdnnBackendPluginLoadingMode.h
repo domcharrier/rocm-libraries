@@ -50,5 +50,9 @@ typedef enum
  * The default mode is HIPDNN_PLUGIN_LOADING_ADDITIVE, which loads
  * user plugins alongside the built-in default plugins.
  */
+#ifdef __cplusplus
 constexpr hipdnnPluginLoadingMode_ext_t HIPDNN_DEFAULT_PLUGIN_LOADING_MODE
     = HIPDNN_PLUGIN_LOADING_ADDITIVE;
+#else
+#define HIPDNN_DEFAULT_PLUGIN_LOADING_MODE HIPDNN_PLUGIN_LOADING_ADDITIVE
+#endif

@@ -19,5 +19,9 @@ typedef enum
     HIPDNN_PLUGIN_UNLOAD_EAGER,
 } hipdnnPluginUnloadingMode_ext_t;
 
+#ifdef __cplusplus
 constexpr hipdnnPluginUnloadingMode_ext_t HIPDNN_DEFAULT_PLUGIN_UNLOADING_MODE
     = HIPDNN_PLUGIN_UNLOAD_LAZY;
+#else
+#define HIPDNN_DEFAULT_PLUGIN_UNLOADING_MODE HIPDNN_PLUGIN_UNLOAD_LAZY
+#endif
