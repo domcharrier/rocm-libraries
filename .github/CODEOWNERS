@@ -14,6 +14,7 @@
 # Team specific CI ownership
 /.github/workflows/*docs*.yml                       @ROCm/rocm-documentation
 /.github/workflows/fortran-bindings*.yml            @ROCm/rocm-fortran-maintainers
+/.github/workflows/python-bindings*.yml             @lnarasim-amd @domcharrier
 /.github/workflows/*hipblaslt*.yml                  @ROCm/hipblaslt-reviewers
 /.github/workflows/*hipdnn*.yml                     @ROCm/hipdnn-reviewers
 /.github/workflows/*miopen*.yml                     @ROCm/miopen-reviewers
@@ -298,6 +299,9 @@
 /projects/hipthreads/**/*.rst                       @ROCm/hipthreads-reviewers @ROCm/hipthreads-doc-reviewers
 /projects/hipthreads/**/.readthedocs.yaml           @ROCm/hipthreads-reviewers @ROCm/hipthreads-doc-reviewers
 /projects/hipthreads/docs/                          @ROCm/hipthreads-reviewers @ROCm/hipthreads-doc-reviewers
+
+# Python bindings exported from hip-python; change them there.
+/bindings/python/rocm-bindings-libraries/ @lnarasim-amd @domcharrier
 
 # Custom Origami Python bindings share component ownership.
 /bindings/python/rocm-origami/ @ROCm/origami-reviewers

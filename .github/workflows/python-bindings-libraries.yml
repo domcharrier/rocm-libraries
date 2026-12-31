@@ -1,0 +1,67 @@
+# Copyright Advanced Micro Devices, Inc.
+# SPDX-License-Identifier: MIT
+
+# Python bindings of the libraries group (rocm-bindings-libraries): see
+# python-bindings.yml.
+name: Python bindings (libraries)
+
+on:
+  pull_request:
+    paths:
+      - 'projects/hipblas/library/include/**.h'
+      - 'projects/hipblaslt/library/include/**.h'
+      - 'projects/hipdnn/backend/include/**.h'
+      - 'projects/hipfft/library/include/**.h'
+      - 'projects/hiprand/library/include/**.h'
+      - 'projects/hipsolver/library/include/**.h'
+      - 'projects/hipsparse/library/include/**.h'
+      - 'projects/hipsparselt/library/include/**.h'
+      - 'projects/hiptensor/library/include/**.h'
+      - 'projects/rocrand/library/include/**.h'
+      - 'bindings/python/**'
+      - '.github/workflows/python-bindings-libraries.yml'
+      - '.github/workflows/python-bindings.yml'
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      generator-repo:
+        description: Repository of hip-python-generate (empty for the pinned one)
+        required: false
+        type: string
+      generator-ref:
+        description: Commit of hip-python-generate (empty for the pinned one)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bindings:
+    # Forks neither run it nor hold the App secrets.
+    if: github.repository_owner == 'ROCm'
+    uses: ./.github/workflows/python-bindings.yml
+    with:
+      group: libraries
+      mode: ${{ github.event_name == 'pull_request' && 'report' || 'update' }}
+      header-paths: |
+        /projects/hipblas/library/include/
+        /projects/hipblaslt/library/include/
+        /projects/hipdnn/backend/include/
+        /projects/hipfft/library/include/
+        /projects/hiprand/library/include/
+        /projects/hipsolver/library/include/
+        /projects/hipsparse/library/include/
+        /projects/hipsparselt/library/include/
+        /projects/hiptensor/library/include/
+        /projects/rocrand/library/include/
+      generator-repo: ${{ inputs.generator-repo || '' }}
+      generator-ref: ${{ inputs.generator-ref || '' }}
+    secrets:
+      APP_ID: ${{ secrets.APP_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
