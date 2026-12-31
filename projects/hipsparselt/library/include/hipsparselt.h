@@ -72,6 +72,10 @@
 #include <hipsparselt/hipsparselt-export.h>
 #include <hipsparselt/hipsparselt-version.h>
 
+#ifndef __cplusplus
+#include <stdalign.h>
+#endif
+
 #include <hip/hip_complex.h>
 #include <hip/hip_runtime_api.h>
 
